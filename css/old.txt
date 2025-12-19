@@ -1,0 +1,83 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Custom Gradients */
+.gradient-text {
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism Effect */
+.glass {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Scrollbar for a Designer touch */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+}
+/* Print Styling: Converts the site to a clean PDF resume */
+@media print {
+    /* Hide navigation and UI elements */
+    nav, #ai-search, footer, .filter-btn, button {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Reset emerald colors to black/grey for ink saving */
+    .text-emerald-500, .text-zinc-500, .text-zinc-400 {
+        color: #333 !important;
+    }
+
+    section {
+        border: none !important;
+        padding: 20px 0 !important;
+        page-break-inside: avoid;
+    }
+
+    h1, h2, h3 {
+        color: black !important;
+    }
+
+    .bg-zinc-900, .bg-zinc-950, .bg-zinc-900\/30 {
+        background: transparent !important;
+        border: 1px solid #eee !important;
+    }
+}
+
+/* Hero Code Scroll Animation */
+.code-scroll-animation {
+    animation: codeScroll 30s linear infinite;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes codeScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+#boot-logs {
+    transition: opacity 0.5s ease-out;
+} 
+ */

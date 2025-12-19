@@ -1,0 +1,85 @@
+// 1. Project Data Array
+const projects = [
+    {
+        title: "Bank Management System",
+        category: "Engineering",
+        description: "A robust C++ system focusing on file handling, security, and efficient data structures.",
+        tech: ["C++", "File I/O", "OOP"],
+        link: "https://github.com/your-username/repo",
+        image: "assets/images/project-bank.jpg" // Placeholder path
+    },
+    {
+        title: "UX Blunders Analysis",
+        category: "Design",
+        description: "A comprehensive case study on common UX friction points in enterprise software.",
+        tech: ["Figma", "Research", "Psychology"],
+        link: "https://medium.com/@ankittiwari",
+        image: "assets/images/project-ux.jpg"
+    },
+    {
+        title: "Modern Portfolio",
+        category: "Full-Stack",
+        description: "The very site you are looking at. Built with modularity and clean UI in mind.",
+        tech: ["Tailwind", "JS", "Architecture"],
+        link: "#",
+        image: "assets/images/project-portfolio.jpg"
+    }
+];
+
+// 2. Function to Render Projects
+function renderProjects() {
+    const projectGrid = document.getElementById('project-grid');
+    
+    projectGrid.innerHTML = projects.map(project => `
+        <div class="group glass rounded-2xl overflow-hidden hover:border-sky-500/50 transition-all duration-500" data-aos="fade-up">
+            <div class="h-48 bg-slate-800 overflow-hidden relative">
+                <div class="absolute inset-0 bg-sky-600/20 opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            
+            <div class="p-6">
+                <span class="text-xs font-bold text-sky-400 uppercase tracking-widest">${project.category}</span>
+                <h3 class="text-xl font-bold mt-2 mb-3 group-hover:text-sky-400 transition-colors">${project.title}</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">${project.description}</p>
+                
+                <div class="flex flex-wrap gap-2 mb-6">
+                    ${project.tech.map(t => `<span class="bg-slate-900 text-slate-300 text-[10px] px-2 py-1 rounded border border-slate-800">${t}</span>`).join('')}
+                </div>
+                
+                <a href="${project.link}" target="_blank" class="text-sm font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                    VIEW PROJECT <i class="fas fa-arrow-right text-sky-400"></i>
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// 3. Initialize everything
+document.addEventListener('DOMContentLoaded', () => {
+    renderProjects();
+    AOS.init({ duration: 1000, once: true });
+});
+// Initialize AOS (Animate on Scroll)
+AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+});
+
+// Navbar Scroll Effect
+const navbar = document.getElementById('navbar');
+
+window.onscroll = function() {
+    if (window.scrollY > 50) {
+        navbar.classList.add('glass');
+        navbar.classList.add('py-2');
+        navbar.classList.remove('py-4');
+    } else {
+        navbar.classList.remove('glass');
+        navbar.classList.add('py-4');
+        navbar.classList.remove('py-2');
+    }
+};
+
+// Console Log for fellow developers
+console.log("%c Built by Ankit Tiwari - System Engineer & UX Designer ", "background: #0ea5e9; color: #fff; font-weight: bold; padding: 4px;");
