@@ -1,5 +1,3 @@
-!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -58,81 +56,127 @@
 
    
 
-    <div class="space-x-8 hidden md:flex text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+   <div class="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+    <a href="#about" class="hover:text-emerald-400 transition">Console</a>
+    <a href="#experience" class="hover:text-emerald-400 transition">Experience</a>
+    <a href="#projects" class="hover:text-emerald-400 transition">Deployments</a>
+    
+    <div class="h-4 w-px bg-zinc-800"></div>
 
-        <a href="#about" class="hover:text-emerald-400 transition">Console</a>
-
-        <a href="#experience" class="hover:text-emerald-400 transition">Experience</a>
-
-        <a href="#projects" class="hover:text-emerald-400 transition">Deployments</a>
-
-        <button onclick="toggleAPIModal()" class="text-emerald-500 hover:text-white transition font-mono tracking-tighter uppercase font-bold">GET /api/v1</button>
-
-        <!-- <button onclick="toggleTheme()" class="flex items-center gap-2 text-zinc-400 hover:text-emerald-500 transition">
-
-    <i id="theme-icon" class="fas fa-terminal text-xs"></i>
-
-    <span class="text-[10px] font-mono font-bold tracking-widest uppercase">Toggle_Theme</span>
-
-</button> -->
-
+    <div class="flex items-center gap-4 text-base normal-case tracking-normal">
+        <a href="https://github.com/ankit31199" target="_blank" class="text-zinc-500 hover:text-white transition hover:scale-110">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_ID" target="_blank" class="text-zinc-500 hover:text-[#0077b5] transition hover:scale-110">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://medium.com/@YOUR_MEDIUM_ID" target="_blank" class="text-zinc-500 hover:text-white transition hover:scale-110">
+            <i class="fab fa-medium"></i>
+        </a>
     </div>
+
+    <button onclick="toggleAPIModal()" class="ml-4 text-emerald-500 hover:text-white transition font-mono tracking-tighter uppercase font-bold border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 rounded">
+        GET /api/v1
+    </button>
+</div>
 
 </nav>
 
 
 
     <section id="about" class="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden">
-
+    
     <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden font-mono text-[10px] leading-relaxed code-scroll-animation">
+        <div class="code-scroll-container"> 
+            <pre>@RestController @RequestMapping("/api/v1/systems") public class BackendController { ... }</pre>
+            <pre>@Service public class MicroserviceOrchestrator { ... }</pre>
+        </div>
+    </div>
 
-        <div class="code-scroll-container"> <pre>
+    <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between w-full gap-12">
 
-@RestController @RequestMapping("/api/v1/systems")
+        <div data-aos="fade-right" class="lg:w-1/2 flex flex-col items-start"> 
+            <p class="font-mono text-emerald-500 mb-4">01. Software Developer @ TCS</p>
+            
+            <h1 class="text-5xl md:text-8xl font-black tracking-tighter mb-6">
+                JAVA BACKEND<br>
+                <span class="text-zinc-500 text-4xl md:text-6xl">& ARCHITECTURE.</span>
+            </h1>
+            
+            <p class="max-w-xl text-zinc-400 text-lg md:text-xl mb-10 leading-relaxed">
+                Specializing in scalable <strong>Spring Boot</strong> microservices and distributed systems. 
+                Currently optimizing enterprise applications with 2 years of production experience, 
+                while mastering <strong>Data Structures & Algorithms</strong>.
+            </p>
 
-public class SystemController { ... }
+            <div class="flex flex-wrap gap-6 w-full md:w-auto">
+                <a href="#projects" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded font-bold transition-all w-full md:w-auto text-center">
+                    View Architectures
+                </a>
+                <a href="#stats" class="border border-zinc-800 hover:bg-zinc-900 px-8 py-4 rounded font-bold transition-all w-full md:w-auto text-center">
+                    Coding Stats
+                </a>
+            </div>
 
-            </pre>
+            <div class="mt-12 flex items-center gap-4">
+                <span class="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">
+                    // ESTABLISH_UPLINK:
+                </span>
+                <div class="flex gap-6">
+                    <a href="https://github.com/ankit31199" target="_blank" class="group flex items-center gap-2 text-zinc-500 hover:text-white transition">
+                        <i class="fab fa-github text-xl group-hover:text-white transition"></i>
+                        <span class="text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity -ml-2 group-hover:ml-0">GITHUB</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_ID" target="_blank" class="group flex items-center gap-2 text-zinc-500 hover:text-[#0077b5] transition">
+                        <i class="fab fa-linkedin text-xl group-hover:text-[#0077b5] transition"></i>
+                        <span class="text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity -ml-2 group-hover:ml-0">LINKEDIN</span>
+                    </a>
+                    <a href="https://medium.com/@YOUR_MEDIUM_ID" target="_blank" class="group flex items-center gap-2 text-zinc-500 hover:text-white transition">
+                        <i class="fab fa-medium text-xl group-hover:text-white transition"></i>
+                        <span class="text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity -ml-2 group-hover:ml-0">MEDIUM</span>
+                    </a>
+                </div>
+            </div>
+        </div>
 
-            <pre>
+        <div class="hidden lg:block lg:w-1/2 relative" data-aos="fade-left">
+            <div class="absolute -inset-2 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-2xl blur-xl opacity-50"></div>
 
-@RestController @RequestMapping("/api/v1/systems")
+            <div class="relative bg-zinc-950/80 backdrop-blur-md border border-zinc-800 rounded-xl overflow-hidden shadow-2xl">
+                
+                <div class="flex justify-between items-center px-6 py-4 border-b border-zinc-800/50 bg-zinc-900/30">
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] font-bold bg-emerald-500 text-black px-2 py-0.5 rounded">GET</span>
+                        <span class="text-xs font-mono text-zinc-400">api.jeevan.dev/v1/profile</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="h-2 w-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                        <span class="text-[10px] font-mono text-emerald-500">200 OK</span>
+                    </div>
+                </div>
 
-public class SystemController { ... }
+                <div class="p-8 overflow-x-auto">
+                    <pre class="font-mono text-sm leading-relaxed text-zinc-300">
+<span class="text-zinc-500">{</span>
+  <span class="text-emerald-400">"identity"</span>: <span class="text-zinc-500">{</span>
+    <span class="text-purple-400">"name"</span>: <span class="text-zinc-100">"Ankit Tiwari"</span>,
+    <span class="text-purple-400">"role"</span>: <span class="text-zinc-100">"Backend Developer"</span>
+  <span class="text-zinc-500">}</span>,
+  <span class="text-emerald-400">"skills"</span>: <span class="text-zinc-500">[</span>
+    <span class="text-yellow-300">"Spring Boot 3"</span>,
+    <span class="text-yellow-300">"Microservices"</span>,
+    <span class="text-yellow-300">"AWS Cloud"</span>
+  <span class="text-zinc-500">]</span>,
+  <span class="text-emerald-400">"current_focus"</span>: <span class="text-zinc-100">"High Scalability"</span>,
+  <span class="text-emerald-400">"status"</span>: <span class="text-emerald-500">"Open to Work"</span>
+<span class="text-zinc-500">}</span></pre>
+                </div>
 
-            </pre>
-
+            </div>
         </div>
 
     </div>
-
-        <div data-aos="fade-right">
-
-            <p class="font-mono text-emerald-500 mb-4">01. Software Engineer @ TCS</p>
-
-            <h1 class="text-5xl md:text-8xl font-black tracking-tighter mb-6">
-
-                JAVA BACKEND<br><span class="text-zinc-500 text-4xl md:text-6xl">& GEN AI SYSTEMS.</span>
-
-            </h1>
-
-            <p class="max-w-xl text-zinc-400 text-lg md:text-xl mb-10 leading-relaxed">
-
-                Specializing in building scalable distributed systems with **Spring Boot**, cloud-native architectures on **AWS**, and integrating **LLMs** for intelligent automation.
-
-            </p>
-
-            <div class="flex gap-6">
-
-                <a href="#projects" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded font-bold transition-all">View Deployments</a>
-
-                <a href="#stack" class="border border-zinc-800 hover:bg-zinc-900 px-8 py-4 rounded font-bold transition-all">My Tech Stack</a>
-
-            </div>
-
-        </div>
-
-    </section>
+</section>
 
     <section id="ai-search" class="py-20 px-8 md:px-24 bg-zinc-900/50 border-y border-zinc-800">
 
@@ -150,15 +194,16 @@ public class SystemController { ... }
 
         </div>
 
-        <div id="ai-response" class="mt-8 text-left p-6 bg-zinc-950 rounded-lg border border-zinc-800 hidden">
-
-            <p id="ai-text" class="text-zinc-400 font-mono text-sm leading-relaxed"></p>
-
-        </div>
+       <div id="ai-response" class="mt-8 text-left p-6 bg-zinc-950 rounded-lg border border-zinc-800 hidden">
+    <p id="ai-status" class="text-emerald-500 font-mono text-xs mb-2 hidden">> INITIALIZING_QUERY...</p>
+    <p id="ai-text" class="text-zinc-400 font-mono text-sm leading-relaxed"></p>
+</div>
 
     </div>
 
 </section>
+
+
 
 
 
@@ -279,136 +324,190 @@ public class SystemController { ... }
 
 
     <section id="stack" class="py-24 px-8 md:px-24 bg-zinc-900/30">
-
-        <h2 class="text-sm font-mono text-emerald-500 uppercase tracking-[0.3em] mb-12">System Core</h2>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-
-            <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-emerald-500/50 transition">
-
-                <i class="fab fa-java text-3xl mb-4 text-orange-500"></i>
-
-                <h4 class="font-bold">Java / Spring</h4>
-
-                <p class="text-xs text-zinc-500 mt-2">Enterprise Microservices</p>
-
-            </div>
-
-            <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-emerald-500/50 transition">
-
-                <i class="fab fa-aws text-3xl mb-4 text-yellow-500"></i>
-
-                <h4 class="font-bold">AWS Cloud</h4>
-
-                <p class="text-xs text-zinc-500 mt-2">EC2, Lambda, S3, RDS</p>
-
-            </div>
-
-            <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-emerald-500/50 transition">
-
-                <i class="fas fa-brain text-3xl mb-4 text-purple-500"></i>
-
-                <h4 class="font-bold">Generative AI</h4>
-
-                <p class="text-xs text-zinc-500 mt-2">LLM Integration & RAG</p>
-
-            </div>
-
-            <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-emerald-500/50 transition">
-
-                <i class="fas fa-database text-3xl mb-4 text-emerald-500"></i>
-
-                <h4 class="font-bold">SQL & NoSQL</h4>
-
-                <p class="text-xs text-zinc-500 mt-2">PostgreSQL & MongoDB</p>
-
-            </div>
-
+    
+    <h2 class="text-sm font-mono text-emerald-500 uppercase tracking-[0.3em] mb-12 font-bold">
+        // SYSTEM_CORE (PRIMARY)
+    </h2>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+        <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-orange-500/50 transition group">
+            <i class="fab fa-java text-3xl mb-4 text-orange-500 group-hover:scale-110 transition-transform"></i>
+            <h4 class="font-bold text-white">Java / Spring</h4>
+            <p class="text-xs text-zinc-500 mt-2 font-mono">Enterprise Microservices</p>
         </div>
-
-    </section>
-
-<section id="stats" class="py-24 px-8 md:px-24 bg-zinc-950">
-
-    <h2 class="text-sm font-mono text-emerald-500 uppercase tracking-widest mb-12 font-bold">Competitive_Metrics</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <a href="https://leetcode.com/your-id" target="_blank" class="p-6 bg-zinc-900/30 border border-zinc-800 rounded-xl hover:border-emerald-500/50 transition-all group">
-
-            <div class="flex justify-between items-center mb-4 text-zinc-400">
-
-                <i class="fas fa-code text-yellow-500 text-2xl"></i>
-
-                <span class="text-[10px] font-mono uppercase tracking-tighter">LeetCode.api</span>
-
-            </div>
-
-            <h4 class="text-xl font-bold italic text-white">LeetCode</h4>
-
-            <p class="text-zinc-500 text-sm mt-2">200+ Problems Solved</p>
-
-            <div class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
-
-                <div class="h-full bg-yellow-500" style="width: 70%"></div>
-
-            </div>
-
-        </a>
-
-
-
-        <a href="https://auth.geeksforgeeks.org/user/your-id" target="_blank" class="p-6 bg-zinc-900/30 border border-zinc-800 rounded-xl hover:border-emerald-500/50 transition-all group">
-
-            <div class="flex justify-between items-center mb-4 text-zinc-400">
-
-                <i class="fas fa-terminal text-emerald-500 text-2xl"></i>
-
-                <span class="text-[10px] font-mono uppercase tracking-tighter">GFG.logs</span>
-
-            </div>
-
-            <h4 class="text-xl font-bold italic text-white">GeeksForGeeks</h4>
-
-            <p class="text-zinc-500 text-sm mt-2">Top 5% Java Contributor</p>
-
-            <div class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
-
-                <div class="h-full bg-emerald-500" style="width: 85%"></div>
-
-            </div>
-
-        </a>
-
-
-
-        <a href="https://codeforces.com/profile/your-id" target="_blank" class="p-6 bg-zinc-900/30 border border-zinc-800 rounded-xl hover:border-emerald-500/50 transition-all group">
-
-            <div class="flex justify-between items-center mb-4 text-zinc-400">
-
-                <i class="fas fa-microchip text-blue-500 text-2xl"></i>
-
-                <span class="text-[10px] font-mono uppercase tracking-tighter">CF.rating</span>
-
-            </div>
-
-            <h4 class="text-xl font-bold italic text-white">Codeforces</h4>
-
-            <p class="text-zinc-500 text-sm mt-2">Specialist Candidate</p>
-
-            <div class="mt-4 h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
-
-                <div class="h-full bg-blue-500" style="width: 45%"></div>
-
-            </div>
-
-        </a>
-
+        <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-yellow-500/50 transition group">
+            <i class="fab fa-aws text-3xl mb-4 text-yellow-500 group-hover:scale-110 transition-transform"></i>
+            <h4 class="font-bold text-white">AWS Cloud</h4>
+            <p class="text-xs text-zinc-500 mt-2 font-mono">EC2, Lambda, S3, RDS</p>
+        </div>
+        <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-purple-500/50 transition group">
+            <i class="fas fa-brain text-3xl mb-4 text-purple-500 group-hover:scale-110 transition-transform"></i>
+            <h4 class="font-bold text-white">Generative AI</h4>
+            <p class="text-xs text-zinc-500 mt-2 font-mono">LLM Integration & RAG</p>
+        </div>
+        <div class="p-6 border border-zinc-800 bg-zinc-950/50 rounded hover:border-emerald-500/50 transition group">
+            <i class="fas fa-database text-3xl mb-4 text-emerald-500 group-hover:scale-110 transition-transform"></i>
+            <h4 class="font-bold text-white">SQL & NoSQL</h4>
+            <p class="text-xs text-zinc-500 mt-2 font-mono">PostgreSQL & MongoDB</p>
+        </div>
     </div>
 
+    <div class="border-t border-zinc-800 pt-10">
+        <h3 class="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-6 flex items-center gap-4">
+            // AUXILIARY_MODULES <span class="h-px w-32 bg-zinc-800"></span>
+        </h3>
+        
+        <div class="flex flex-wrap gap-3">
+            <span class="secondary-badge group">
+                <i class="fab fa-git-alt mr-2 text-orange-600 group-hover:text-orange-400"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">Git / GitHub</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fab fa-docker mr-2 text-blue-600 group-hover:text-blue-400"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">Docker</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fas fa-paper-plane mr-2 text-orange-500 group-hover:text-orange-300"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">Postman API</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fab fa-linux mr-2 text-yellow-100 group-hover:text-white"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">Linux / Bash</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fab fa-jira mr-2 text-blue-500 group-hover:text-blue-300"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">JIRA</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fab fa-html5 mr-2 text-orange-600 group-hover:text-orange-400"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">HTML5</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fab fa-css3-alt mr-2 text-cyan-500 group-hover:text-cyan-300"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">Tailwind CSS</span>
+            </span>
+            
+            <span class="secondary-badge group">
+                <i class="fab fa-js mr-2 text-yellow-400 group-hover:text-yellow-200"></i>
+                <span class="text-zinc-400 group-hover:text-white transition-colors">JavaScript</span>
+            </span>
+        </div>
+    </div>
 </section>
 
+<section id="stats" class="py-24 px-8 md:px-24 bg-zinc-950">
+    <h2 class="text-sm font-mono text-emerald-500 uppercase tracking-widest mb-12 font-bold">Competitive_Metrics</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <a href="https://leetcode.com/ankit31199" target="_blank" class="p-6 bg-zinc-900/30 border border-zinc-800 rounded-xl hover:border-yellow-500/50 transition-all group relative overflow-hidden">
+    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+        <i class="fas fa-code text-6xl text-yellow-500"></i>
+    </div>
+    
+    <div class="flex justify-between items-center mb-6 text-zinc-400">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-trophy text-yellow-500 text-xl"></i> <span class="text-[12px] font-mono uppercase tracking-widest">LeetCode.io</span>
+        </div>
+        <span id="lc-status" class="text-[10px] font-mono text-emerald-500 animate-pulse">● LIVE_SYNC</span>
+    </div>
 
+    <div class="flex items-end gap-2 mb-6">
+        <h4 id="lc-total" class="text-4xl font-black text-white tracking-tighter">...</h4>
+        <span class="text-zinc-500 text-xs mb-1 font-mono">/ SOLVED</span>
+    </div>
+
+    <div class="space-y-3 mb-6">
+        <div>
+            <div class="flex justify-between text-[10px] font-mono text-zinc-500 mb-1">
+                <span>EASY</span> <span id="lc-easy-count">--</span>
+            </div>
+            <div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+                <div id="lc-easy-bar" class="h-full bg-emerald-500 transition-all duration-1000" style="width: 0%"></div>
+            </div>
+        </div>
+        <div>
+            <div class="flex justify-between text-[10px] font-mono text-zinc-500 mb-1">
+                <span>MEDIUM</span> <span id="lc-medium-count">--</span>
+            </div>
+            <div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+                <div id="lc-medium-bar" class="h-full bg-yellow-500 transition-all duration-1000" style="width: 0%"></div>
+            </div>
+        </div>
+        <div>
+            <div class="flex justify-between text-[10px] font-mono text-zinc-500 mb-1">
+                <span>HARD</span> <span id="lc-hard-count">--</span>
+            </div>
+            <div class="h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+                <div id="lc-hard-bar" class="h-full bg-red-500 transition-all duration-1000" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pt-4 border-t border-zinc-800 flex justify-between items-center">
+        <div>
+            <p class="text-[10px] font-mono text-zinc-500 uppercase">Contest Rating</p>
+            <p id="lc-rating" class="text-xl font-bold text-white tracking-tight">Loading...</p>
+        </div>
+        <div class="text-right">
+            <p class="text-[10px] font-mono text-zinc-500 uppercase">Global Rank</p>
+            <p id="lc-global-rank" class="text-sm font-mono text-yellow-500">...</p>
+        </div>
+    </div>
+</a>
+       <a href="https://auth.geeksforgeeks.org/user/ankit31199" target="_blank" class="relative p-6 bg-zinc-900/30 border border-zinc-800 rounded-xl hover:border-[#2f8d46] hover:bg-[#2f8d46]/10 transition-all duration-500 group overflow-hidden">
+    
+    <div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity transform rotate-12">
+        <i class="fas fa-code text-9xl text-[#2f8d46]"></i>
+    </div>
+
+    <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 flex items-center justify-center bg-[#2f8d46] rounded text-white font-bold text-lg shadow-[0_0_10px_rgba(47,141,70,0.5)]">
+                G
+            </div>
+            <span class="text-[12px] font-mono font-bold tracking-widest text-zinc-300 group-hover:text-white transition-colors">GeeksForGeeks</span>
+        </div>
+        <span class="text-[10px] font-mono text-[#2f8d46] bg-[#2f8d46]/10 px-2 py-1 rounded border border-[#2f8d46]/30">
+            VERIFIED
+        </span>
+    </div>
+
+    <div class="mb-8">
+        <h4 class="text-5xl font-black text-white tracking-tighter mb-1 group-hover:scale-105 transition-transform origin-left">
+            350+
+        </h4>
+        <p class="text-zinc-500 text-xs font-mono uppercase tracking-widest">Problems Solved</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 border-t border-zinc-800 pt-4 group-hover:border-[#2f8d46]/30 transition-colors">
+        
+        <div>
+            <p class="text-[10px] font-mono text-zinc-500 mb-1">INSTITUTE RANK</p>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-university text-zinc-600 text-xs"></i>
+                <span class="text-lg font-bold text-white">Top 10</span>
+            </div>
+        </div>
+
+        <div class="text-right">
+            <p class="text-[10px] font-mono text-zinc-500 mb-1">CODING SCORE</p>
+            <div class="flex items-center justify-end gap-2">
+                <span class="text-lg font-bold text-[#2f8d46]">950</span>
+                <i class="fas fa-chart-line text-[#2f8d46] text-xs"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-[#2f8d46] to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+</a></div>
+</section>
 
     <section id="projects" class="py-24 px-8 md:px-24">
 

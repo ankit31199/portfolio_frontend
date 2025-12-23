@@ -159,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     runBootLogs();
     renderProjects();
     initFilters();
+    fetchCodingStats();
     AOS.init({ duration: 800, once: true });
 });
 
@@ -169,3 +170,110 @@ window.onclick = function(event) {
         modal.classList.add('hidden');
     }
 };
+// 1. Grab the elements
+const aiInput = document.getElementById('ai-input');
+const aiBtn = document.getElementById('ai-ask-btn');
+const aiResponseDiv = document.getElementById('ai-response');
+const aiText = document.getElementById('ai-text');
+const aiStatus = document.getElementById('ai-status');
+
+// 2. The Execution Function
+aiBtn.addEventListener('click', async () => {
+    const query = aiInput.value.trim();
+    if (!query) return;
+
+    // Show the response box and loading status
+    aiResponseDiv.classList.remove('hidden');
+    aiStatus.classList.remove('hidden');
+    aiText.innerText = "Processing..."; // Clear previous text
+    aiBtn.disabled = true;
+
+    try {
+        // 3. Call your Spring Boot Backend (Running on 8081)
+        const response = await fetch(`http://localhost:8081/api/ai/chat?message=${encodeURIComponent(query)}`);
+        
+        if (!response.ok) throw new Error("Connection failed");
+
+        const data = await response.json();
+
+        // 4. Display the response
+        aiText.innerText = data.response; // Matches Map.of("response", ...) in Java
+    } catch (error) {
+        aiText.innerText = "ERROR: Could not establish link to backend. Ensure Java server is active on Port 8081.";
+        console.error(error);
+    } finally {
+        aiStatus.classList.add('hidden');
+        aiBtn.disabled = false;
+    }
+});
+
+// Optional: Execute on 'Enter' key
+aiInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') aiBtn.click();
+});
+
+// 8. Fetch Real-Time Coding Stats (Robust Version)
+async function fetchCodingStats() {
+    const username = "ankit31199";
+    const statusLabel = document.getElementById('lc-status');
+    const ratingLabel = document.getElementById('lc-rating');
+    const rankLabel = document.getElementById('lc-global-rank');
+    
+    try {
+        statusLabel.innerText = "● SYNCING...";
+        
+        // --- 1. Fetch Solved Counts (Fast API) ---
+        const solvedResponse = await fetch(`https://leetcode-stats-api.herokuapp.com/${username}`);
+        const solvedData = await solvedResponse.json();
+
+        if (solvedData.status === "success") {
+            document.getElementById('lc-total').innerText = solvedData.totalSolved;
+            document.getElementById('lc-easy-count').innerText = solvedData.easySolved;
+            document.getElementById('lc-medium-count').innerText = solvedData.mediumSolved;
+            document.getElementById('lc-hard-count').innerText = solvedData.hardSolved;
+
+            const easyPct = (solvedData.easySolved / solvedData.totalSolved) * 100;
+            const medPct = (solvedData.mediumSolved / solvedData.totalSolved) * 100;
+            const hardPct = (solvedData.hardSolved / solvedData.totalSolved) * 100;
+
+            document.getElementById('lc-easy-bar').style.width = `${easyPct}%`;
+            document.getElementById('lc-medium-bar').style.width = `${medPct}%`;
+            document.getElementById('lc-hard-bar').style.width = `${hardPct}%`;
+        }
+
+        // --- 2. Fetch Contest Ranking (Detailed API) ---
+        // Note: This API might take 30s to wake up if it was sleeping
+        const contestResponse = await fetch(`https://alfa-leetcode-api.onrender.com/userContestRankingInfo/${username}`);
+        const contestData = await contestResponse.json();
+        
+        console.log("LeetCode Contest Response:", contestData); // <--- CHECK CONSOLE IF THIS FAILS
+
+        // Check specifically for the nested structure
+        if (contestData?.data?.userContestRanking) {
+            const info = contestData.data.userContestRanking;
+            ratingLabel.innerText = Math.round(info.rating);
+            rankLabel.innerText = `#${info.globalRanking.toLocaleString()}`;
+        } 
+        // Fallback: Check if rating exists at root (different API version)
+        else if (contestData?.contestRating) {
+            ratingLabel.innerText = Math.round(contestData.contestRating);
+            rankLabel.innerText = "Active"; 
+        }
+        else {
+             // If data is null, the user might not have a public contest history or the API timed out
+             console.warn("Contest data was null or undefined", contestData);
+             ratingLabel.innerText = "N/A"; 
+             rankLabel.innerText = "Unranked";
+        }
+
+        statusLabel.innerText = "● ONLINE";
+        statusLabel.classList.remove('animate-pulse');
+
+    } catch (error) {
+        console.error("LeetCode Sync Failed:", error);
+        statusLabel.innerText = "● ERROR";
+        statusLabel.classList.add('text-red-500');
+        
+        // Keep stats as "..." if failed
+    }
+}

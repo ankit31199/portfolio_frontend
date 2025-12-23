@@ -139,3 +139,49 @@ code,
         border: 1px solid #eee !important;
     }
 }
+#chat-container {
+    max-width: 600px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#chat-window {
+    height: 300px;
+    overflow-y: auto;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+.user-msg { color: #007bff; margin-bottom: 10px; }
+.ai-msg { color: #333; margin-bottom: 10px; padding: 5px; background: #f8f9fa; border-radius: 5px; }
+
+.input-box { display: flex; gap: 10px; }
+#user-input { flex-grow: 1; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+#send-btn { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+#send-btn:hover { background: #0056b3; }
+
+
+/* Secondary Tech Badge */
+/* Secondary Tech Badge */
+.secondary-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    background-color: rgba(24, 24, 27, 0.5); /* Zinc 900 */
+    border: 1px solid #27272a; /* Zinc 800 */
+    border-radius: 9999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.secondary-badge:hover {
+    border-color: #52525b;
+    background-color: rgba(39, 39, 42, 0.8);
+}
