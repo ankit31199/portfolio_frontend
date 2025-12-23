@@ -185,3 +185,64 @@ code,
     border-color: #52525b;
     background-color: rgba(39, 39, 42, 0.8);
 }
+/* ============================================================
+   7. ADVANCED PRINT STYLES (WEBSITE TO PDF)
+   ============================================================ */
+@media print {
+    /* Hide non-printable elements */
+    nav, 
+    #boot-logs, 
+    #ai-search, 
+    .secondary-badge, /* Hide the pill badges if you want a cleaner look */
+    #resume-btn,
+    .group-hover\:opacity-100, /* Hide hover tooltips */
+    footer,
+    #stats .absolute, /* Hide glowing blobs */
+    button {
+        display: none !important;
+    }
+
+    /* Reset Colors for Paper */
+    body {
+        background-color: white !important;
+        color: #111 !important;
+        font-family: 'Times New Roman', serif; /* More professional for print */
+    }
+
+    /* Force text contrast */
+    h1, h2, h3, h4, p, span {
+        color: black !important;
+        text-shadow: none !important;
+    }
+
+    /* Expand containers */
+    section {
+        padding: 0 !important;
+        margin-bottom: 30px !important;
+        page-break-inside: avoid;
+    }
+
+    /* Ensure links are visible */
+    a {
+        text-decoration: none !important;
+        color: black !important;
+    }
+    
+    /* Add URL footer to links for reference */
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 10px;
+        color: #666;
+    }
+
+    /* Fix Grid Layouts for A4 Width */
+    .grid {
+        display: block !important;
+    }
+    .grid > div {
+        border: 1px solid #ccc !important;
+        margin-bottom: 10px;
+        page-break-inside: avoid;
+        background: #fff !important;
+    }
+}

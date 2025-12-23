@@ -75,9 +75,33 @@
         </a>
     </div>
 
-    <button onclick="toggleAPIModal()" class="ml-4 text-emerald-500 hover:text-white transition font-mono tracking-tighter uppercase font-bold border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 rounded">
-        GET /api/v1
+    <div class="relative ml-4 group">
+    
+    <button id="resume-btn" class="flex items-center gap-2 text-emerald-500 hover:text-white transition font-mono tracking-tighter uppercase font-bold border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 rounded cursor-pointer">
+        <i class="fas fa-download text-xs"></i>
+        <span>GET_RESUME</span>
     </button>
+
+    <div class="absolute right-0 mt-2 w-56 bg-zinc-900 border border-zinc-800 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right z-50">
+        
+        <button onclick="window.print()" class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-zinc-800 transition text-zinc-400 hover:text-emerald-400 border-b border-zinc-800/50 first:rounded-t-lg">
+            <i class="fas fa-print"></i>
+            <div>
+                <span class="block text-[10px] font-mono font-bold uppercase">System_Print</span>
+                <span class="block text-[9px] text-zinc-600 font-sans">Save current portfolio as PDF</span>
+            </div>
+        </button>
+
+        <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="block w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-zinc-800 transition text-zinc-400 hover:text-yellow-400 last:rounded-b-lg">
+            <i class="fas fa-file-pdf"></i>
+            <div>
+                <span class="block text-[10px] font-mono font-bold uppercase">Technical_Resume</span>
+                <span class="block text-[9px] text-zinc-600 font-sans">1-Page ATS Format (Drive)</span>
+            </div>
+        </a>
+
+    </div>
+</div>
 </div>
 
 </nav>
