@@ -563,6 +563,110 @@
 
     </section>
 
+    <section id="contact" class="py-24 px-8 md:px-24 bg-zinc-950 border-t border-zinc-900">
+    <div class="max-w-4xl mx-auto">
+        
+        <h2 class="text-sm font-mono text-emerald-500 uppercase tracking-widest mb-12 font-bold">
+            // ENDPOINTS / CONTACT_ME
+        </h2>
+
+        <div class="border border-[#49cc90] bg-zinc-900/30 rounded overflow-hidden">
+            
+            <div class="flex items-center justify-between px-4 py-3 bg-[#49cc90]/10 cursor-pointer border-b border-[#49cc90]/20">
+                <div class="flex items-center gap-4">
+                    <span class="bg-[#49cc90] text-white text-xs font-bold px-3 py-1 rounded shadow-sm">POST</span>
+                    <span class="font-mono text-sm text-zinc-300">/api/v1/send-message</span>
+                    <span class="text-xs text-zinc-500 hidden md:inline-block">Send a message to the system admin</span>
+                </div>
+                <i class="fas fa-chevron-down text-zinc-500"></i>
+            </div>
+
+            <div class="p-6">
+                
+                <p class="text-xs text-zinc-500 mb-6 font-mono">Parameters</p>
+
+                <div class="bg-[#0f111a] border border-zinc-800 rounded p-4 font-mono text-sm mb-6 relative group focus-within:border-emerald-500/50 transition-colors">
+                    
+                    <div class="text-zinc-500 mb-2">{</div>
+                    
+                    <div class="flex items-baseline mb-2">
+                        <span class="text-emerald-400 ml-4">"name"</span>: 
+                        <span class="text-zinc-500 mr-2">:</span>
+                        <input type="text" id="sw-name" placeholder="Recruiter Name" class="bg-transparent border-b border-zinc-700 focus:border-emerald-500 outline-none text-yellow-300 w-full md:w-1/2 placeholder-zinc-700">
+                    </div>
+
+                    <div class="flex items-baseline mb-2">
+                        <span class="text-emerald-400 ml-4">"email"</span>: 
+                        <span class="text-zinc-500 mr-2">:</span>
+                        <input type="email" id="sw-email" placeholder="email@company.com" class="bg-transparent border-b border-zinc-700 focus:border-emerald-500 outline-none text-yellow-300 w-full md:w-1/2 placeholder-zinc-700">
+                    </div>
+
+                    <div class="flex items-start mb-2">
+                        <span class="text-emerald-400 ml-4">"body"</span>: 
+                        <span class="text-zinc-500 mr-2">:</span>
+                        <textarea id="sw-message" placeholder="We have an opportunity..." rows="3" class="bg-transparent border border-zinc-800 focus:border-emerald-500 rounded p-2 outline-none text-yellow-300 w-full md:w-2/3 placeholder-zinc-700 resize-none"></textarea>
+                    </div>
+
+                    <div class="text-zinc-500">}</div>
+                </div>
+
+                <button onclick="triggerPipeline()" class="w-full bg-[#007eff] hover:bg-[#006add] text-white font-bold py-2 rounded text-sm shadow-lg shadow-blue-500/20 transition-all active:scale-95 mb-6">
+                    Execute
+                </button>
+
+                <div id="api-response" class="hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-zinc-400">Server response</span>
+                        <span class="text-xs font-mono text-emerald-500">Code: 201 Created</span>
+                    </div>
+                    <div class="bg-[#0f111a] p-4 rounded border border-zinc-800 font-mono text-xs overflow-x-auto">
+                        <pre class="text-zinc-300"><span class="text-emerald-400">{</span>
+  <span class="text-purple-400">"status"</span>: <span class="text-yellow-300">"success"</span>,
+  <span class="text-purple-400">"message"</span>: <span class="text-yellow-300">"Message queued for delivery."</span>,
+  <span class="text-purple-400">"timestamp"</span>: <span class="text-blue-400" id="res-timestamp">"2025-10-24T12:00:00Z"</span>
+<span class="text-emerald-400">}</span></pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="pipeline-modal" class="fixed inset-0 z-[100] hidden bg-zinc-950/90 backdrop-blur-sm flex items-center justify-center">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-md p-6 shadow-2xl relative overflow-hidden">
+        
+        <div class="flex items-center gap-3 mb-6 border-b border-zinc-800 pb-4">
+            <i class="fas fa-rocket text-emerald-500 animate-pulse"></i>
+            <h3 class="font-mono text-sm font-bold text-white uppercase">Deploying Request...</h3>
+        </div>
+
+        <div class="space-y-4 font-mono text-xs">
+            <div class="pipeline-step flex items-center gap-3 text-zinc-500 transition-colors" id="step-1">
+                <div class="w-4 h-4 rounded-full border border-zinc-600 flex items-center justify-center step-icon"></div>
+                <span>Validating JSON Payload</span>
+            </div>
+            <div class="pipeline-step flex items-center gap-3 text-zinc-500 transition-colors" id="step-2">
+                <div class="w-4 h-4 rounded-full border border-zinc-600 flex items-center justify-center step-icon"></div>
+                <span>Compiling Message Body</span>
+            </div>
+            <div class="pipeline-step flex items-center gap-3 text-zinc-500 transition-colors" id="step-3">
+                <div class="w-4 h-4 rounded-full border border-zinc-600 flex items-center justify-center step-icon"></div>
+                <span>Establishing SMTP Handshake</span>
+            </div>
+            <div class="pipeline-step flex items-center gap-3 text-zinc-500 transition-colors" id="step-4">
+                <div class="w-4 h-4 rounded-full border border-zinc-600 flex items-center justify-center step-icon"></div>
+                <span>Finalizing Transmission</span>
+            </div>
+        </div>
+
+        <div class="mt-8 h-1 w-full bg-zinc-800 rounded-full overflow-hidden">
+            <div id="pipeline-progress" class="h-full bg-emerald-500 w-0 transition-all duration-[3000ms] ease-linear"></div>
+        </div>
+
+    </div>
+</div>
+
 
 
     <footer class="py-12 px-8 md:px-24 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center bg-zinc-950">

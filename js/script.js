@@ -277,3 +277,79 @@ async function fetchCodingStats() {
         // Keep stats as "..." if failed
     }
 }
+
+// 9. CI/CD Pipeline Simulation
+function triggerPipeline() {
+    const name = document.getElementById('sw-name').value;
+    const email = document.getElementById('sw-email').value;
+    const message = document.getElementById('sw-message').value;
+
+    // Basic Validation
+    if (!name || !email || !message) {
+        alert("ERROR: JSON Payload incomplete. Please fill all fields.");
+        return;
+    }
+
+    const modal = document.getElementById('pipeline-modal');
+    const progressBar = document.getElementById('pipeline-progress');
+    const responseBox = document.getElementById('api-response');
+    const timestamp = document.getElementById('res-timestamp');
+
+    // Reset State
+    modal.classList.remove('hidden');
+    responseBox.classList.add('hidden');
+    progressBar.style.width = '0%';
+    resetSteps();
+
+    // Start Animation Sequence
+    setTimeout(() => { progressBar.style.width = '100%'; }, 100);
+
+    // Step 1: Validate
+    activateStep(1, 500);
+    // Step 2: Compile
+    activateStep(2, 1200);
+    // Step 3: SMTP
+    activateStep(3, 2000);
+    // Step 4: Finalize & Close
+    activateStep(4, 2800, () => {
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            responseBox.classList.remove('hidden');
+            timestamp.innerText = `"${new Date().toISOString()}"`;
+            
+            // Optional: Clear form
+            // document.getElementById('sw-message').value = '';
+        }, 500);
+    });
+}
+//Swagger   
+function activateStep(stepNum, delay, callback) {
+    setTimeout(() => {
+        const step = document.getElementById(`step-${stepNum}`);
+        const icon = step.querySelector('.step-icon');
+        
+        // Set "Active" Style
+        step.classList.remove('text-zinc-500');
+        step.classList.add('text-white');
+        
+        // Add Checkmark Icon
+        icon.innerHTML = '<i class="fas fa-check text-[8px] text-emerald-500"></i>';
+        icon.classList.add('border-emerald-500');
+        icon.classList.remove('border-zinc-600');
+
+        if (callback) callback();
+    }, delay);
+}
+
+function resetSteps() {
+    for (let i = 1; i <= 4; i++) {
+        const step = document.getElementById(`step-${i}`);
+        const icon = step.querySelector('.step-icon');
+        
+        step.classList.add('text-zinc-500');
+        step.classList.remove('text-white');
+        icon.innerHTML = '';
+        icon.classList.add('border-zinc-600');
+        icon.classList.remove('border-emerald-500');
+    }
+}
